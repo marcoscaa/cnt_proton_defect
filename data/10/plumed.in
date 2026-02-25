@@ -1,0 +1,15 @@
+# vim: ft=plumed
+UNITS LENGTH=A TIME=fs
+GROUP ATOMS=1-11    LABEL=Ow
+GROUP ATOMS=12-33 LABEL=hydrogen_atoms
+
+WaterpKw  LABEL=solv   GROUPA=Ow GROUPB=hydrogen_atoms LAMBDA=-8  D_0=2 
+
+FLUSH STRIDE=1
+
+PRINT ...
+ ARG=solv.sd,solv.tc
+ STRIDE=1
+ FILE=COLVAR
+... PRINT
+
